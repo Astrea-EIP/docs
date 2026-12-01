@@ -23,16 +23,18 @@ declared in `deploy-orchestration`.
 
 ## Rules
 
-- A rebuild uses only what is in Git plus `.env.secrets`: no manual step on
-  the server other than writing that file.
+- A rebuild uses only what is in Git plus `.env.secrets`. Once automated
+  deployment exists, the only manual step on the server is writing that file;
+  until then, the deployment itself is manual too (step 5).
 - Never copy a key or secret into an issue, a chat or a workflow log while
   recovering.
 - Preprod is rebuilt and checked before prod when both are lost.
 
 ## Procedure
 
-1. Create a new VM: Ubuntu 24.04, x86_64 (see `deploy-orchestration#16` for
-   the school VM settings). Note its address.
+1. Create a new VM: Ubuntu 24.04, x86_64. Note its address. Server access is
+   tracked in `deploy-orchestration#32`; the school VM settings were noted in
+   the closed `deploy-orchestration#16`.
 2. In `deploy-orchestration`, fill in `ansible/inventory.yml` with the new
    address (from `ansible/inventory.example.yml`), then run the server setup:
    `ansible-playbook -i ansible/inventory.yml ansible/server-setup.yml`
@@ -41,12 +43,21 @@ declared in `deploy-orchestration`.
    place.
 3. As `deploy`, write `.env.secrets` in the deployment directory by hand
    (README, "Token signing key"), `chmod 600`.
-4. Update the server address in the GitHub Environment secrets used by the
-   deploy workflow, if it changed.
-5. Deploy: `deploy.sh <env>` on the server, or the deploy workflow from GitHub
-   Actions (`deploy-orchestration#18`).
-6. Check: health endpoints answer, an end-to-end itinerary works, and the
-   environment runs the versions in `environments/<env>.yml`.
+4. Once the deploy workflow exists (`deploy-orchestration#34`), update the
+   server address in the GitHub Environment secrets it uses, if it changed.
+5. Deploy. `deploy.sh <env>` and the deploy workflow are planned in
+   `deploy-orchestration#34` and do not exist yet. Until then, deploy by hand
+   (not yet tried on a real server):
+   - On a team machine, in `deploy-orchestration`, render the versions with
+     `python scripts/render_env.py environments/<env>.yml > .env`.
+   - Copy `.env` and `docker-compose.prod.yml` to the deployment directory,
+     as `deploy`.
+   - On the server, as `deploy`, in that directory, run `docker login ghcr.io`
+     (the packages are private), then
+     `docker compose -f docker-compose.prod.yml --env-file .env up -d`.
+6. Check: the checks in the `deploy-orchestration` README ("Running from
+   published images") pass, an end-to-end itinerary works, and the environment
+   runs the versions in `environments/<env>.yml`.
 
 ## Expected duration
 
@@ -56,11 +67,20 @@ measured time.
 
 ## Open points
 
-- `deploy.sh` and the deploy workflow do not exist yet (`deploy-orchestration#18`).
-- MongoDB backups are not set up: data is lost with the server until they are.
+- `deploy.sh` and the deploy workflow do not exist yet
+  (`deploy-orchestration#34`).
+- MongoDB backups are not set up (`deploy-orchestration#12`): data is lost with
+  the server until they are.
+- `docker-compose.prod.yml` publishes MongoDB without authentication, and Docker
+  bypasses the server firewall (`deploy-orchestration#36`).
+- The self-contained GraphHopper image is not fully validated yet
+  (`deploy-orchestration#33`).
+- `environments/prod.yml` pins `v0.1.0`, which has no published images: prod
+  cannot be deployed until versions validated in preprod are promoted.
 
 ## Validation checklist
 
 - The playbook succeeds on the new VM, and a second run changes nothing.
-- `deploy.sh <env>` works with no manual step other than `.env.secrets`.
+- The deployment succeeds. Once `deploy-orchestration#34` is done, it needs no
+  manual step on the server other than `.env.secrets`.
 - The measured duration is recorded on this page.
