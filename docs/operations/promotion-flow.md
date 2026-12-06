@@ -23,6 +23,16 @@ This page defines the standard flow used to promote validated versions from prep
 3. Validate the resulting production configuration.
 4. Merge the promotion change with full traceability.
 
+## Updating the map
+
+The routing graph (OSM extract and GraphHopper profiles) is built when `core-moteur` publishes an image, never on a server. Updating the map is therefore a normal version change:
+
+1. Publish a new `core-moteur` version tag. Its publish workflow downloads the OSM extract, imports the graph, smoke-tests the image (no mount, no OSM file, a `foot` route) and only then pushes `ghcr.io/astrea-eip/graphhopper:<tag>`. A failed import or smoke test publishes nothing.
+2. Change the `core-moteur` version to that tag in `environments/preprod.yml` through a pull request, and validate it in preprod. This one entry also selects the `graphhopper` image.
+3. Promote it to `prod` with the procedure above.
+
+The image's OCI labels give the `core-moteur` tag, the GraphHopper version and the date and MD5 of the OSM extract. Details: `docs/promotion.md` in `deploy-orchestration`.
+
 ## Validation checklist
 
 - `prod` reflects a known good `preprod` state.
