@@ -26,5 +26,7 @@ This page defines the workflow that keeps the org-level GitHub Project board in 
 
 ## Safeguards
 
-- The pull request handler is a no-op when no linked issue is found (`Closes #...` absent).
+- The pull request handler is a no-op when no linked issue is found (`Closes #...` absent). When a pull request closes several issues, only the first one is moved.
+- The workflow is skipped for Dependabot.
+- Only these three moves are automated. This workflow never moves a card to `Blocked` or `Done`.
 - No custom `permissions:` block is declared — the workflow only uses `PROJECT_TOKEN`, not `GITHUB_TOKEN` write access.

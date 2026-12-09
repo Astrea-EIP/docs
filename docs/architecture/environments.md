@@ -39,15 +39,34 @@ This state is the operational source of truth for what is deployed.
 Example environment shape:
 
 ```yaml
+version: 1
+
 environment: preprod
+
 services:
-  api-back:
-    version: v1.4.2
-  core-moteur:
-    version: v0.9.1
   app-web:
-    version: v2.1.0
+    repo: Astrea-EIP/app-web
+    version: v0.16.3
+
+  app-mobile:
+    repo: Astrea-EIP/app-mobile
+    version: v0.3.1
+
+  api-back:
+    repo: Astrea-EIP/api-back
+    version: v0.11.0
+
+  core-moteur:
+    repo: Astrea-EIP/core-moteur
+    version: v0.5.0
 ```
+
+The top-level `version: 1` is the file format version. Each service needs a
+`repo` and a `version` matching `vX.Y.Z` that exists as a tag in that
+repository. The `core-moteur` version also selects the `graphhopper` image.
+`app-mobile` is listed to record which mobile version goes with the
+environment, but it is not deployed on the server. The versions above are an
+example: the real ones are in `deploy-orchestration/environments/`.
 
 Invalid shape:
 

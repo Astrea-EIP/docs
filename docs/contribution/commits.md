@@ -25,6 +25,7 @@ This page defines the mandatory commit format used across Astrea-EIP.
 - `refactor`
 - `test`
 - `chore`
+- `ci` (workflow and pipeline changes)
 
 ## Format
 
@@ -52,10 +53,12 @@ Invalid messages:
 
 ## Link to auto-tagging
 
-- `type!:` triggers a major bump.
+- `type!:` (any type) triggers a major bump.
 - `feat:` triggers a minor bump.
 - `fix:` triggers a patch bump.
 - Commit bodies are ignored for bump detection.
+- `docs`, `refactor`, `test`, `chore` and `ci` alone trigger no release: no tag, no image.
+- Every commit of a merged branch counts, not only the pull request title, because merge commits keep the branch history.
 
 ## Validation checklist
 

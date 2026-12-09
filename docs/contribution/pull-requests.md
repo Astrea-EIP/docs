@@ -14,13 +14,14 @@ This page defines what a pull request must contain before it can be reviewed and
 
 - Every pull request must be linked to one issue.
 - One pull request must deliver one issue.
-- CI must pass before merge.
-- Merge commits are mandatory; squash merges are not the default strategy.
+- CI must pass before merge, and the branch must be up to date with `main`.
+- At least one approving review is required, and every review thread must be resolved.
+- Merge commits are mandatory: the `protect-main` ruleset refuses squash and rebase merges.
 - A pull request that changes behavior must include tests or an explicit explanation.
 
 ## Required pull request content
 
-A pull request must include:
+Each repository has a pull request template (`.github/pull_request_template.md`). Fill in every section. A pull request must include:
 
 - the linked issue reference
 - a short description of the delivered change
@@ -44,7 +45,7 @@ A pull request must not be merged when:
 - the issue link is missing
 - the scope is larger than the linked issue
 - required documentation is missing
-- review feedback flagged as blocking is unresolved
+- a review thread is unresolved (enforced by the ruleset)
 
 ## Examples
 

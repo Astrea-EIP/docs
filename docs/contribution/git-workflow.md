@@ -13,7 +13,7 @@ This page defines the official Astrea-EIP delivery flow from issue creation to m
 ## Rules
 
 - The workflow is `Issue -> Branch -> Pull Request -> Review -> Merge`.
-- Direct pushes to `main` are forbidden.
+- Direct pushes to `main` are forbidden (`protect-main` ruleset in every repository).
 - `main` must remain stable at all times.
 - CI must pass before a pull request can be merged.
 - Merge commits are the standard merge strategy.
@@ -25,7 +25,8 @@ This page defines the official Astrea-EIP delivery flow from issue creation to m
 3. Implement only the work described by the issue.
 4. Open a pull request linked to the issue.
 5. Address review feedback.
-6. Merge with a merge commit after approval and green CI.
+6. Merge with a merge commit after approval, resolved threads and green CI.
+7. Check that `Auto Tag` created the expected tag when the change is a `feat` or `fix` (see [Release Flow](../workflows/release-flow.md)).
 
 ## Examples
 

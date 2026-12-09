@@ -19,12 +19,13 @@ This page explains how code moves from merged pull requests to tagged versions a
 
 ## Procedure
 
-1. Merge a pull request into `main`.
-2. Run the merge-triggered CI workflow.
-3. Generate the next semantic tag when the commit subjects require a release.
-4. Update `preprod` in `deploy-orchestration` to point to the selected versions.
-5. Validate environment configuration.
-6. Promote validated versions to `prod` through the promotion flow.
+1. Merge a pull request into `main` (merge commit, after review and green CI).
+2. CI runs again on `main`.
+3. `Auto Tag` generates the next semantic tag when the commit subjects require a release.
+4. For `api-back`, `app-web` and `core-moteur`, `Publish Image` pushes `ghcr.io/astrea-eip/<image>:<tag>` (the GHCR packages are private). `app-mobile` is tagged but publishes no image.
+5. Update `preprod` in `deploy-orchestration` to point to the selected versions.
+6. Validate environment configuration, then deploy (manual for now, see [Preprod](../operations/preprod.md)).
+7. Promote validated versions to `prod` through the promotion flow.
 
 ## Validation checklist
 

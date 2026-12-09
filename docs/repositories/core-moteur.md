@@ -40,8 +40,18 @@ description: Ownership, accepted changes, and documentation expectations for the
 - `docs/setup.md`
 - `docs/architecture.md`
 
+## Stack
+
+The `AstreaEngine` C# library (`lib/`, .NET 8) and the GraphHopper routing
+engine (`graphhopper/`: Dockerfile, configuration, custom models). Both share
+the repository's tags: a `core-moteur` tag pins the library consumed by
+`api-back` (`engine-version.txt`) and the `graphhopper` image deployed by
+`deploy-orchestration`.
+
 ## Related workflows
 
-- CI and review validation
-- semantic release tagging
-- local documentation, linked from the handbook's Repositories section
+- CI: library build, GraphHopper started on the Nantes test map, `dotnet test`
+- `Auto Tag` on merged `main`, then `Publish Image`, which downloads the Pays-de-la-Loire OSM extract, builds the routing graph, smoke-tests it and pushes `ghcr.io/astrea-eip/graphhopper:<tag>`
+- `Build and Release` on every tag, attaching `AstreaEngine.dll` to a GitHub Release
+- `Build GraphHopper image` when `graphhopper/` changes on `main`, as a build check only
+- local documentation in `docs/` (`setup.md`, `architecture.md`, `routing-api.md`)

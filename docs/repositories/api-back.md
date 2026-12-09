@@ -41,6 +41,7 @@ description: Ownership, accepted changes, and documentation expectations for the
 - `docs/setup.md`
 - `docs/api.md`
 - `docs/architecture.md`
+- `docs/api.json` (OpenAPI contract, checked by CI)
 
 ## Engine dependency
 
@@ -52,9 +53,15 @@ other. A scheduled workflow proposes a pull request whenever `core-moteur`
 publishes a newer tag; bumping the pin is a reviewed merge, not an automatic
 adoption. See `CONTRIBUTING.md` for the local build steps.
 
+## Stack
+
+ASP.NET Core on .NET 8 (`global.json`), MongoDB through `MongoDB.Driver`. The
+OpenAPI contract is versioned in `docs/api.json`. Routes are served under
+`/v0`.
+
 ## Related workflows
 
-- CI with lint, type checks, tests, and build
-- semantic version tagging on merged `main`
-- scheduled engine version check, proposing a pull request when `core-moteur` publishes a newer tag
-- local documentation, linked from the handbook's Repositories section
+- CI: formatting (`dotnet format`), build, OpenAPI contract up to date and linted, tests, publish
+- `Auto Tag` on merged `main`, then `Publish Image` to `ghcr.io/astrea-eip/api-back:<tag>`
+- `Check engine version`, every Monday, proposing a pull request when `core-moteur` publishes a newer tag
+- local documentation in `docs/` (`setup.md`, `api.md`, `architecture.md`, `testing.md`, `contracts/`)
