@@ -41,8 +41,13 @@ description: Ownership, accepted changes, and documentation expectations for the
 - `docs/setup.md`
 - `docs/architecture.md`
 
+## Stack
+
+Angular 21 with `pnpm` and Node 22. The production image is an nginx image
+serving the built app.
+
 ## Related workflows
 
-- CI and pull request validation
-- merge-triggered semantic tagging
-- local documentation, linked from the handbook's Repositories section
+- CI: `pnpm lint`, `pnpm type-check`, `pnpm test --watch=false`, `pnpm build`
+- `Auto Tag` on merged `main`, then `Publish Image` to `ghcr.io/astrea-eip/app-web:<tag>`
+- local documentation in `docs/` (`setup.md`, `architecture.md`, `api-layer.md`, `shared-components.md`, `design-tokens.md`, `decisions/`)

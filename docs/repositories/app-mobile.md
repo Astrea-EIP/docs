@@ -40,8 +40,13 @@ description: Ownership, accepted changes, and documentation expectations for the
 - `docs/setup.md`
 - `docs/architecture.md`
 
+## Stack
+
+Flutter (3.44.4 in CI). Design tokens come from `docs` and are synchronized
+into `lib/core/design_tokens.dart` (see [Design tokens](../standards/design-tokens.md)).
+
 ## Related workflows
 
-- CI and review validation
-- release tagging after merge to `main`
-- local documentation, linked from the handbook's Repositories section
+- CI: `flutter analyze`, `dart format --set-exit-if-changed .`, `flutter test`
+- `Auto Tag` on merged `main`; no image is published and store delivery is not automated
+- local documentation in `docs/` (`setup.md`, `architecture.md`, `design-tokens.md`)

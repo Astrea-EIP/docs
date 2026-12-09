@@ -20,8 +20,9 @@ description: Ownership, accepted changes, and documentation expectations for the
 ## Accepted changes
 
 - `preprod` and `prod` environment files
-- validation scripts
-- promotion scripts and workflows
+- validation and rendering scripts
+- Docker Compose files for local and server deployment
+- the Ansible server setup playbook and its tests
 - orchestration documentation
 
 ## Forbidden changes
@@ -40,9 +41,13 @@ description: Ownership, accepted changes, and documentation expectations for the
 - `docs/index.md`
 - `docs/environment-format.md`
 - `docs/promotion.md`
+- `docs/server-setup.md`
 
 ## Related workflows
 
-- environment validation on pull requests
-- controlled preprod to prod promotion
+- `Validate environments` on pull requests that change `environments/*.yml`
+- controlled preprod to prod promotion through pull requests (no script)
 - release version selection from application tags
+- deployment by hand for now; the deploy workflow is planned in `deploy-orchestration#34`
+
+See [Deploy Orchestration](../operations/deploy-orchestration.md) for the details.

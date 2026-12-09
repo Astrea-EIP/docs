@@ -27,7 +27,7 @@ This handbook covers:
 - commit, branch, and pull request standards
 - CI, tagging, and release rules
 - deployment orchestration responsibilities
-- documentation governance and synchronization
+- documentation governance (shared rules here, repository details in each `docs/` folder)
 
 ## How to use this handbook
 

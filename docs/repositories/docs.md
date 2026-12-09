@@ -13,7 +13,8 @@ description: Ownership, accepted changes, and documentation expectations for the
 ## Rules
 
 - This repository is the official source of truth for organization-wide engineering standards.
-- It also hosts synchronized documentation coming from other repositories.
+- It is also the source of the shared design tokens (`design-tokens/`).
+- Repository-specific documentation stays in each repository's `docs/` folder; the handbook links to it and does not copy it.
 - It must not contain application source code or deployment state.
 - Navigation and governance consistency are the responsibility of this repository.
 
@@ -21,7 +22,7 @@ description: Ownership, accepted changes, and documentation expectations for the
 
 - handbook pages for architecture, contribution, workflows, and operations
 - Docusaurus configuration and navigation
-- synchronized documentation from source repositories
+- design tokens (`design-tokens/tokens.json`) and their generated outputs
 - documentation quality, consistency, and discoverability improvements
 
 ## Forbidden changes
@@ -41,6 +42,6 @@ This repository must maintain:
 
 ## Related workflows
 
-- Docusaurus build and validation
-- synchronized documentation integration
+- CI: design tokens validation (contrast), generated outputs up to date, Docusaurus build (broken links fail it)
 - handbook maintenance through pull requests
+- the handbook is not tagged
