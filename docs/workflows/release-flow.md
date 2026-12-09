@@ -31,3 +31,7 @@ This page explains how code moves from merged pull requests to tagged versions a
 - Releases are traceable from issue to pull request to tag.
 - Environment files always reference valid repository tags.
 - Production promotion happens from validated preprod state.
+
+## See also
+
+- [Release Cadence and Hotfixes](../operations/releases-and-hotfixes.md): how often each environment is upgraded, rollout strategies, and how to ship a fix from a deployed tag without the features merged since.
